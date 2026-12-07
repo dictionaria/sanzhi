@@ -8,6 +8,9 @@
     "dc:bibliographicCitation": "Forker, Diana. 2019. Sanzhi Dargwa dictionary. Dictionaria 5. 1-5533. (Available online at https://dictionaria.clld.org/contributions/sanzhi, Accessed on 2021-02-08.)",
     "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#Dictionary",
     "dc:creator": "Diana Forker",
+    "dc:hasPart": [
+        "https://doi.org/10.5281/zenodo.21627845"
+    ],
     "dc:identifier": "https://dictionaria.clld.org/contributions/sanzhi",
     "dc:license": "https://creativecommons.org/licenses/by/4.0/",
     "dc:title": "Sanzhi Dargwa dictionary",
@@ -16,13 +19,13 @@
         {
             "rdf:about": "https://github.com/dictionaria/sanzhi",
             "rdf:type": "prov:Entity",
-            "dc:created": "v1.2",
+            "dc:created": "v1.3",
             "dc:title": "Repository"
         },
         {
             "rdf:about": "https://github.com/glottolog/glottolog",
             "rdf:type": "prov:Entity",
-            "dc:created": "v5.3",
+            "dc:created": "v5.4-7-g0ba8d387753",
             "dc:title": "Glottolog"
         }
     ],
@@ -406,7 +409,7 @@
         },
         {
             "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#MediaTable",
-            "dc:extent": 15070,
+            "dc:extent": 18050,
             "tableSchema": {
                 "columns": [
                     {
@@ -457,11 +460,26 @@
                         "name": "Language_ID"
                     },
                     {
+                        "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#mediaReference",
+                        "name": "Main_Entry"
+                    },
+                    {
                         "datatype": "integer",
                         "name": "size"
                     }
                 ],
                 "foreignKeys": [
+                    {
+                        "columnReference": [
+                            "Main_Entry"
+                        ],
+                        "reference": {
+                            "resource": "media.csv",
+                            "columnReference": [
+                                "ID"
+                            ]
+                        }
+                    },
                     {
                         "columnReference": [
                             "Language_ID"
